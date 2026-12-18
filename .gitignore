@@ -34,3 +34,7 @@ data/raw/*
 # OS
 .DS_Store
 Thumbs.db
+
+# processed data
+data/processed/*
+!data/processed/.gitkeep
