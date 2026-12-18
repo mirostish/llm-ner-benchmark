@@ -1,0 +1,10 @@
+requests
+python-dotenv
+pydantic>=2.0,<3.0
+pandas
+numpy
+scikit-learn
+seqeval
+corus
+tqdm
+pytest
