@@ -39,3 +39,31 @@ class LegalResponse(BaseModel):
     valid_until: str | None
     amounts: list[LegalAmount] | None
     deadlines: list[str] | None
+
+NER_JSON_SCHEMA = {
+    "name": "ner_response",
+    "schema": {
+        "type": "object",
+        "properties": {
+            "entities": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "text": {
+                            "type": "string"
+                        },
+                        "label": {
+                            "type": "string",
+                            "enum": ["PER", "ORG", "LOC"]
+                        }
+                    },
+                    "required": ["text", "label"],
+                    "additionalProperties": False
+                }
+            }
+        },
+        "required": ["entities"],
+        "additionalProperties": False
+    }
+}

@@ -28,7 +28,7 @@ class YandexGPTClient:
 
         self.session = requests.Session()
 
-    def generate(self, system_prompt, user_prompt):
+    def generate(self, system_prompt, user_prompt, response_format=None,):
         payload = {
             "model": self.model,
             "messages": [
@@ -45,6 +45,9 @@ class YandexGPTClient:
             "max_tokens": Config.YANDEX_MAX_TOKENS,
             "stream": False,
         }
+
+        if response_format is not None:
+            payload["response_format"] = response_format
 
         start = perf_counter()
 
