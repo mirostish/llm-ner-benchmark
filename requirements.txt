@@ -9,3 +9,6 @@ corus
 tqdm
 pytest
 nerus
+natasha
+matplotlib
+seaborn
