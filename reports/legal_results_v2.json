@@ -1,0 +1,388 @@
+{
+  "metrics": {
+    "documents": 7,
+    "strict_document_exact_match": 0.8571428571428571,
+    "semantic_document_exact_match": 1.0,
+    "strict_field_exact_match": 0.9428571428571428,
+    "semantic_field_exact_match": 1.0,
+    "strict_accuracy_by_field": {
+      "parties": 1.0,
+      "signing_date": 1.0,
+      "valid_until": 1.0,
+      "amounts": 0.8571428571428571,
+      "deadlines": 0.8571428571428571
+    },
+    "semantic_accuracy_by_field": {
+      "parties": 1.0,
+      "signing_date": 1.0,
+      "valid_until": 1.0,
+      "amounts": 1.0,
+      "deadlines": 1.0
+    },
+    "raw_json_validity": 0,
+    "json_validity": 1,
+    "schema_validity": 1,
+    "missing_fields": 8,
+    "strict_missing_field_accuracy": 0.75,
+    "semantic_missing_field_accuracy": 1.0,
+    "missing_field_hallucinations": 0,
+    "missing_value_format_mismatches": 2,
+    "mean_latency": 0.8673,
+    "total_tokens": 5673
+  },
+  "results": [
+    {
+      "id": "legal_001",
+      "type": "supply",
+      "exact_match": true,
+      "mismatches": [],
+      "prediction": {
+        "parties": [
+          {
+            "name": "ООО «Альфа»",
+            "role": "Поставщик",
+            "inn": "0000000001",
+            "kpp": "000000001"
+          },
+          {
+            "name": "ООО «Бета»",
+            "role": "Покупатель",
+            "inn": "0000000002",
+            "kpp": "000000002"
+          }
+        ],
+        "signing_date": "12.01.2026",
+        "valid_until": "31.12.2026",
+        "amounts": [
+          {
+            "value": "250 000",
+            "currency": "RUB"
+          }
+        ],
+        "deadlines": [
+          "15 календарных дней"
+        ]
+      },
+      "truncated": false,
+      "raw_json_valid": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "latency": 1.1969,
+      "usage": {
+        "prompt_tokens": 671,
+        "total_tokens": 889,
+        "completion_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "raw_response": "```\n{\n    \"parties\": [\n        {\n            \"name\": \"ООО «Альфа»\",\n            \"role\": \"Поставщик\",\n            \"inn\": \"0000000001\",\n            \"kpp\": \"000000001\"\n        },\n        {\n            \"name\": \"ООО «Бета»\",\n            \"role\": \"Покупатель\",\n            \"inn\": \"0000000002\",\n            \"kpp\": \"000000002\"\n        }\n    ],\n    \"signing_date\": \"12.01.2026\",\n    \"valid_until\": \"31.12.2026\",\n    \"amounts\": [\n        {\"value\": \"250 000\", \"currency\": \"RUB\"}\n    ],\n    \"deadlines\": [\"15 календарных дней\"]\n}\n```",
+      "error": null,
+      "semantic_exact_match": true,
+      "semantic_mismatches": []
+    },
+    {
+      "id": "legal_002",
+      "type": "lease",
+      "exact_match": true,
+      "mismatches": [],
+      "prediction": {
+        "parties": [
+          {
+            "name": "ООО «Гамма»",
+            "role": "Арендодатель",
+            "inn": null,
+            "kpp": null
+          },
+          {
+            "name": "ООО «Дельта»",
+            "role": "Арендатор",
+            "inn": null,
+            "kpp": null
+          }
+        ],
+        "signing_date": "01.02.2026",
+        "valid_until": "01.02.2027",
+        "amounts": [
+          {
+            "value": "75 000",
+            "currency": "RUB"
+          },
+          {
+            "value": "150 000",
+            "currency": "RUB"
+          }
+        ],
+        "deadlines": [
+          "5 рабочих дней"
+        ]
+      },
+      "truncated": false,
+      "raw_json_valid": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "latency": 0.9543,
+      "usage": {
+        "prompt_tokens": 643,
+        "total_tokens": 844,
+        "completion_tokens": 201,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "raw_response": "```\n{\n    \"parties\": [\n        {\n            \"name\": \"ООО «Гамма»\",\n            \"role\": \"Арендодатель\",\n            \"inn\": null,\n            \"kpp\": null\n        },\n        {\n            \"name\": \"ООО «Дельта»\",\n            \"role\": \"Арендатор\",\n            \"inn\": null,\n            \"kpp\": null\n        }\n    ],\n    \"signing_date\": \"01.02.2026\",\n    \"valid_until\": \"01.02.2027\",\n    \"amounts\": [\n        {\"value\": \"75 000\", \"currency\": \"RUB\"},\n        {\"value\": \"150 000\", \"currency\": \"RUB\"}\n    ],\n    \"deadlines\": [\"5 рабочих дней\"]\n}\n```",
+      "error": null,
+      "semantic_exact_match": true,
+      "semantic_mismatches": []
+    },
+    {
+      "id": "legal_003",
+      "type": "services",
+      "exact_match": true,
+      "mismatches": [],
+      "prediction": {
+        "parties": [
+          {
+            "name": "ООО «Вектор»",
+            "role": "Заказчик",
+            "inn": "0000000003",
+            "kpp": null
+          },
+          {
+            "name": "ООО «Спектр»",
+            "role": "Исполнитель",
+            "inn": "0000000004",
+            "kpp": null
+          }
+        ],
+        "signing_date": "15.03.2026",
+        "valid_until": null,
+        "amounts": [
+          {
+            "value": "5 000",
+            "currency": "USD"
+          }
+        ],
+        "deadlines": [
+          "30 календарных дней",
+          "10 рабочих дней"
+        ]
+      },
+      "truncated": false,
+      "raw_json_valid": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "latency": 0.9161,
+      "usage": {
+        "prompt_tokens": 642,
+        "total_tokens": 835,
+        "completion_tokens": 193,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "raw_response": "```\n{\n    \"parties\": [\n        {\n            \"name\": \"ООО «Вектор»\",\n            \"role\": \"Заказчик\",\n            \"inn\": \"0000000003\",\n            \"kpp\": null\n        },\n        {\n            \"name\": \"ООО «Спектр»\",\n            \"role\": \"Исполнитель\",\n            \"inn\": \"0000000004\",\n            \"kpp\": null\n        }\n    ],\n    \"signing_date\": \"15.03.2026\",\n    \"valid_until\": null,\n    \"amounts\": [\n        {\"value\": \"5 000\", \"currency\": \"USD\"}\n    ],\n    \"deadlines\": [\"30 календарных дней\", \"10 рабочих дней\"]\n}\n```",
+      "error": null,
+      "semantic_exact_match": true,
+      "semantic_mismatches": []
+    },
+    {
+      "id": "legal_004",
+      "type": "nda",
+      "exact_match": true,
+      "mismatches": [],
+      "prediction": {
+        "parties": [
+          {
+            "name": "ООО «Модуль»",
+            "role": "Раскрывающая сторона",
+            "inn": null,
+            "kpp": null
+          },
+          {
+            "name": "ООО «Контур»",
+            "role": "Получающая сторона",
+            "inn": null,
+            "kpp": null
+          }
+        ],
+        "signing_date": "20.04.2026",
+        "valid_until": null,
+        "amounts": null,
+        "deadlines": [
+          "24 месяца"
+        ]
+      },
+      "truncated": false,
+      "raw_json_valid": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "latency": 0.76,
+      "usage": {
+        "prompt_tokens": 602,
+        "total_tokens": 753,
+        "completion_tokens": 151,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        }
+      },
+      "finish_reason": "stop",
+      "raw_response": "```\n{\n    \"parties\": [\n        {\n            \"name\": \"ООО «Модуль»\",\n            \"role\": \"Раскрывающая сторона\",\n            \"inn\": null,\n            \"kpp\": null\n        },\n        {\n            \"name\": \"ООО «Контур»\",\n            \"role\": \"Получающая сторона\",\n            \"inn\": null,\n            \"kpp\": null\n        }\n    ],\n    \"signing_date\": \"20.04.2026\",\n    \"valid_until\": null,\n    \"amounts\": null,\n    \"deadlines\": [\"24 месяца\"]\n}\n```",
+      "error": null,
+      "semantic_exact_match": true,
+      "semantic_mismatches": []
+    },
+    {
+      "id": "legal_005",
+      "type": "missing_data",
+      "exact_match": false,
+      "mismatches": [
+        {
+          "field": "amounts",
+          "expected": null,
+          "actual": []
+        },
+        {
+          "field": "deadlines",
+          "expected": null,
+          "actual": []
+        }
+      ],
+      "prediction": {
+        "parties": [],
+        "signing_date": null,
+        "valid_until": null,
+        "amounts": [],
+        "deadlines": []
+      },
+      "truncated": false,
+      "raw_json_valid": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "latency": 0.3552,
+      "usage": {
+        "prompt_tokens": 574,
+        "total_tokens": 622,
+        "completion_tokens": 48,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        }
+      },
+      "finish_reason": "stop",
+      "raw_response": "```\n{\n    \"parties\": [],\n    \"signing_date\": null,\n    \"valid_until\": null,\n    \"amounts\": [],\n    \"deadlines\": []\n}\n```",
+      "error": null,
+      "semantic_exact_match": true,
+      "semantic_mismatches": []
+    },
+    {
+      "id": "legal_006",
+      "type": "ocr_noise",
+      "exact_match": true,
+      "mismatches": [],
+      "prediction": {
+        "parties": [
+          {
+            "name": "ООО «Ори0н»",
+            "role": "П0ставщик",
+            "inn": "0000000005",
+            "kpp": "000000005"
+          },
+          {
+            "name": "ООО «Импульс»",
+            "role": "П0купатель",
+            "inn": "0000000006",
+            "kpp": "000000006"
+          }
+        ],
+        "signing_date": "10.05.2026",
+        "valid_until": null,
+        "amounts": [
+          {
+            "value": "320 000",
+            "currency": "RUB"
+          }
+        ],
+        "deadlines": [
+          "20 дней"
+        ]
+      },
+      "truncated": false,
+      "raw_json_valid": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "latency": 0.9375,
+      "usage": {
+        "prompt_tokens": 672,
+        "total_tokens": 889,
+        "completion_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        }
+      },
+      "finish_reason": "stop",
+      "raw_response": "```\n{\n    \"parties\": [\n        {\n            \"name\": \"ООО «Ори0н»\",\n            \"role\": \"П0ставщик\",\n            \"inn\": \"0000000005\",\n            \"kpp\": \"000000005\"\n        },\n        {\n            \"name\": \"ООО «Импульс»\",\n            \"role\": \"П0купатель\",\n            \"inn\": \"0000000006\",\n            \"kpp\": \"000000006\"\n        }\n    ],\n    \"signing_date\": \"10.05.2026\",\n    \"valid_until\": null,\n    \"amounts\": [\n        {\"value\": \"320 000\", \"currency\": \"RUB\"}\n    ],\n    \"deadlines\": [\"20 дней\"]\n}\n```",
+      "error": null,
+      "semantic_exact_match": true,
+      "semantic_mismatches": []
+    },
+    {
+      "id": "legal_007",
+      "type": "multicurrency",
+      "exact_match": true,
+      "mismatches": [],
+      "prediction": {
+        "parties": [
+          {
+            "name": "ООО «Пик»",
+            "role": "Заказчик",
+            "inn": null,
+            "kpp": null
+          },
+          {
+            "name": "ООО «Старт»",
+            "role": "Исполнитель",
+            "inn": null,
+            "kpp": null
+          }
+        ],
+        "signing_date": "18.06.2026",
+        "valid_until": "30.09.2026",
+        "amounts": [
+          {
+            "value": "12 000",
+            "currency": "EUR"
+          },
+          {
+            "value": "80 000",
+            "currency": "RUB"
+          }
+        ],
+        "deadlines": [
+          "до 15.07.2026"
+        ]
+      },
+      "truncated": false,
+      "raw_json_valid": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "latency": 0.9513,
+      "usage": {
+        "prompt_tokens": 638,
+        "total_tokens": 841,
+        "completion_tokens": 203,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "raw_response": "```\n{\n    \"parties\": [\n        {\n            \"name\": \"ООО «Пик»\",\n            \"role\": \"Заказчик\",\n            \"inn\": null,\n            \"kpp\": null\n        },\n        {\n            \"name\": \"ООО «Старт»\",\n            \"role\": \"Исполнитель\",\n            \"inn\": null,\n            \"kpp\": null\n        }\n    ],\n    \"signing_date\": \"18.06.2026\",\n    \"valid_until\": \"30.09.2026\",\n    \"amounts\": [\n        {\"value\": \"12 000\", \"currency\": \"EUR\"},\n        {\"value\": \"80 000\", \"currency\": \"RUB\"}\n    ],\n    \"deadlines\": [\"до 15.07.2026\"]\n}\n```",
+      "error": null,
+      "semantic_exact_match": true,
+      "semantic_mismatches": []
+    }
+  ],
+  "evaluation_mode": "offline"
+}
