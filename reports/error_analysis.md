@@ -1,173 +1,163 @@
-# Анализ ошибок LLM при извлечении именованных сущностей
+# LLM Error Analysis
 
-## 1. Цель анализа
+## 1. Objective
 
-Целью анализа является выявление ограничений больших языковых моделей при извлечении именованных сущностей из русскоязычных новостных и юридических документов.
+This report investigates failure modes of large language models in Russian-language named entity recognition and legal information extraction.
 
-Рассматриваются следующие категории ошибок:
+The analysis covers formatting errors, unwanted normalization, entity boundary mismatches, missing mentions, content filtering, and missing-value representation.
 
-- нарушение формата JSON;
-- нормализация исходных сущностей;
-- изменение границ сущностей;
-- пропуск повторяющихся упоминаний;
-- ошибки классификации;
-- отказы Content Filter;
-- неоднозначное представление отсутствующих данных.
+## 2. JSON Formatting Errors
 
-## 2. Нарушение формата JSON
+Despite explicit JSON-only instructions, YandexGPT returned legal extraction responses enclosed in Markdown code fences.
 
-Несмотря на инструкции возвращать исключительно валидный JSON, YandexGPT в юридическом эксперименте оборачивала ответы в Markdown-блоки.
-
-На семи юридических документах получены следующие показатели:
-
-| Метрика | Результат |
+| Metric | Result |
 |---|---:|
 | Raw JSON Validity | 0% |
 | Parsed JSON Validity | 100% |
 | Schema Validity | 100% |
 
-Проблема была устранена посредством дополнительного этапа очистки ответа от Markdown-обёрток, последующего преобразования через `json.loads()` и валидации структуры с помощью Pydantic.
+The implemented parsing layer removes surrounding Markdown fences, deserializes the JSON content, and validates the response using Pydantic.
 
-Невалидные ответы не должны автоматически интерпретироваться как отсутствие сущностей.
+Invalid responses must not be silently interpreted as successful predictions containing no entities.
 
-## 3. Нормализация сущностей
+## 3. Unwanted Entity Normalization
 
-На первоначальном этапе тестирования API наблюдалась нормализация словоформ:
+During initial API testing, YandexGPT normalized inflected Russian entity names.
 
-| Исходное упоминание | Ответ модели |
+| Original mention | Generated entity |
 |---|---|
 | Сбере | Сбер |
 | Москве | Москва |
 
-Для задач извлечения фактов нормализация может быть полезной, однако при строгой оценке NER необходимо сохранять оригинальную форму сущности и её границы в исходном тексте.
+Although normalization may be useful for downstream interpretation, strict NER evaluation requires preservation of the original entity string and character boundaries.
 
-Для уменьшения количества ошибок системный промпт был дополнен требованием извлекать сущности без изменения исходного написания.
+The system prompt was extended with explicit instructions to preserve original word forms.
 
-Также реализован механизм Span Alignment, проверяющий наличие извлечённой сущности в исходном документе.
+Span Alignment additionally verifies that generated entities can be matched against the source document.
 
-## 4. Ошибки определения границ сущностей
+## 4. Entity Boundary Errors
 
-При анализе документа NERUS с идентификатором 1311 были обнаружены отклонённые сущности:
+During the analysis of NERUS document 1311, the strict alignment mechanism rejected the following generated entities:
 
-- ОПЕК (Организации стран — экспортеров нефти);
-- Дональд Трамп;
-- Белый дом.
+- ОПЕК (Организации стран — экспортеров нефти)
+- Дональд Трамп
+- Белый дом
 
-Эти представления не удалось сопоставить с исходным текстом посредством строгого алгоритма поиска границ сущностей.
+These representations could not be matched to the original text by the alignment algorithm.
 
-Причины подобных ошибок могут включать объединение нескольких упоминаний, изменение словоформ и нормализацию названий.
+Potential causes include unwanted normalization, merged mentions, and incorrect entity boundaries.
 
-Такие ответы учитываются как ошибочные предсказания, а не восстанавливаются посредством нечёткого поиска.
+Rejected predictions are counted as false positives rather than automatically reconstructed using fuzzy matching.
 
-## 5. Пропуск повторяющихся упоминаний
+## 5. Missing Repeated Mentions
 
-При тестировании Qwen3-8B на синтетическом тексте с повторным упоминанием имени Иван Петров модель извлекла только одно из двух упоминаний.
+During a synthetic extraction test, Qwen3-8B returned only one occurrence of the name Иван Петров although the input contained two occurrences.
 
-Это свидетельствует о том, что LLM может воспринимать задачу как формирование списка уникальных сущностей, а не извлечение каждого упоминания.
+The model may interpret the task as producing a list of unique entities rather than identifying every mention.
 
-Возможные способы улучшения:
+Potential improvements include:
 
-- дополнительные Few-shot примеры;
-- явное требование извлекать повторяющиеся упоминания;
-- извлечение сущностей на уровне предложений;
-- использование специализированной NER-модели.
+- additional few-shot examples;
+- explicit instructions to extract repeated mentions;
+- sentence-level extraction;
+- specialized NER models.
 
-Текущий алгоритм Span Alignment также предполагает сохранение порядка упоминаний и имеет ограничения при неоднозначном сопоставлении повторяющихся сущностей.
+The current alignment mechanism also assumes document-order predictions and has limitations when repeated mentions cannot be uniquely matched.
 
-## 6. Ограничения Content Filter
+## 6. Content Filtering
 
-На документе NERUS с идентификатором 228 YandexGPT возвращала следующий ответ:
+For NERUS document 228, YandexGPT returned the following refusal:
 
 > Я не могу обсуждать эту тему. Давайте поговорим о чём-нибудь ещё.
 
-Причина завершения генерации — `content_filter`.
+The reported generation finish reason was `content_filter`.
 
-На тестовой выборке из 100 документов получены следующие результаты:
+The following results were observed on the 100-document test subset.
 
-| Стратегия | Coverage | Content Filter Rate |
+| Strategy | Coverage | Content Filter Rate |
 |---|---:|---:|
 | Zero-shot | 67% | 33% |
 | Few-shot | 66% | 34% |
 | Structured | 66% | 34% |
 
-Для объективной оценки были введены две метрики:
+Two evaluation metrics are therefore reported:
 
-- End-to-End F1 — качество с учётом всех документов, включая отказы;
-- Conditional F1 — качество на успешно обработанных документах.
+- End-to-End F1 — performance across all documents, including failures.
+- Conditional F1 — performance across successfully processed documents.
 
-Conditional F1 не заменяет End-to-End F1, поскольку исключает часть входных данных.
+Conditional F1 must not replace end-to-end evaluation because it excludes processing failures.
 
-Для production-систем рекомендуется проектировать обработку отказов, предусматривать ручную проверку и использовать специализированную NER-модель там, где это допустимо и соответствует требованиям безопасности.
+Production systems should explicitly handle refusals and support human review or appropriate specialized extraction methods, subject to applicable safety requirements.
 
-Отказы не следует считать корректным результатом с пустым списком сущностей.
+A refusal must not be treated as a successful empty extraction.
 
-## 7. Ошибки представления отсутствующих данных
+## 7. Missing Data Representation
 
-В синтетическом юридическом документе legal_005 отсутствовали суммы и сроки обязательств.
+The synthetic legal document legal_005 contained no monetary amounts or contractual deadlines.
 
-Ожидаемые значения:
-
-```json
-{
-  "amounts": null,
-  "deadlines": null
-}
-```
-
-Полученные значения:
+Expected response:
 
 ```json
 {
-  "amounts": [],
-  "deadlines": []
+    "amounts": null,
+    "deadlines": null
 }
 ```
 
-Первоначальная версия evaluator ошибочно классифицировала эти расхождения как галлюцинации.
+Actual response:
 
-После дополнительного анализа установлено, что модель не генерировала ложных фактов, а использовала другое представление отсутствующих коллекций.
+```json
+{
+    "amounts": [],
+    "deadlines": []
+}
+```
 
-Был реализован обновлённый evaluator, отдельно оценивающий строгое совпадение и совпадение с учётом эквивалентности пустых коллекций и null.
+The initial evaluator incorrectly classified these mismatches as hallucinations.
 
-| Метрика | Strict | Semantic |
+However, the model did not fabricate monetary amounts or deadlines. It returned an alternative representation of absent collections.
+
+An updated evaluator was implemented to distinguish strict output matching from semantic normalization.
+
+| Metric | Strict | Semantic |
 |---|---:|---:|
-| Document Exact Match | 85,71% | 100% |
-| Field Exact Match | 94,29% | 100% |
+| Document Exact Match | 85.71% | 100% |
+| Field Exact Match | 94.29% | 100% |
 | Missing Field Accuracy | 75% | 100% |
 
-Дополнительные результаты:
+Additional results:
 
-- Missing Field Hallucinations: 0;
+- Missing Field Hallucinations: 0.
 - Missing Value Format Mismatches: 2.
 
-Для пересчёта использовался режим offline evaluation без повторной генерации ответов.
+The metrics were recalculated in offline mode without generating new model responses.
 
-Данный результат относится исключительно к семи синтетическим юридическим документам и не доказывает отсутствие галлюцинаций на других данных.
+The absence of hallucinated missing fields applies only to the evaluated synthetic legal dataset and does not establish general hallucination-free performance.
 
-## 8. Ограничения Structured Output
+## 8. Structured Output Limitations
 
-На тестовой выборке NERUS применение JSON Schema не привело к повышению качества извлечения сущностей.
+JSON Schema did not consistently improve semantic extraction quality.
 
-| Стратегия YandexGPT | Micro-F1 |
+| YandexGPT strategy | Test Micro-F1 |
 |---|---:|
-| Few-shot | 0,5455 |
-| Structured | 0,4889 |
+| Few-shot | 0.5455 |
+| Structured | 0.4889 |
 
-Соответствие JSON Schema гарантирует определённую структуру только для успешно сформированного и валидированного ответа, но не гарантирует фактическую корректность содержащихся в нём сущностей.
+A valid structured response may still contain incorrect, incomplete, or unsupported extracted entities.
 
-В production-системах необходимо независимо оценивать структурную валидность, точность, полноту и достоверность извлечённых данных.
+Structural validity and factual extraction quality therefore require separate evaluation.
 
-## 9. Рекомендации
+## 9. Mitigation Strategies
 
-Для повышения надёжности production-пайплайнов целесообразно использовать:
+Recommended approaches for improving production reliability include:
 
-- строгие схемы выходных данных;
-- валидацию JSON;
-- проверку сущностей по исходному тексту;
-- нормализацию согласованных форматов отсутствующих данных;
-- мониторинг Coverage и Content Filter Rate;
-- независимое тестирование на вручную размеченных данных;
-- обработку отказов и ручную проверку;
-- специализированные NER-модели для извлечения стандартных типов сущностей.
+- explicit output schemas;
+- JSON parsing and validation;
+- source-grounded entity verification;
+- consistent missing-value normalization;
+- coverage and content filter monitoring;
+- evaluation on independently annotated datasets;
+- human review and explicit failure handling;
+- specialized models for standard entity classes.
 
-LLM следует рассматривать как инструмент гибкого извлечения и структурирования информации, а не как безусловную замену классических NLP-моделей.
+LLMs should be considered flexible information extraction components rather than unconditional replacements for conventional NLP models.

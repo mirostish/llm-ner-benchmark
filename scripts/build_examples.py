@@ -1,6 +1,13 @@
 import json
 from pathlib import Path
 
+from src.prompt_builder import (
+    build_ner_prompts,
+    build_legal_prompts,
+)
+
+from src.schemas import NER_JSON_SCHEMA
+
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 
@@ -12,8 +19,14 @@ REPORT_PATH = (
     ROOT_DIR / "reports" / "legal_results_v2.json"
 )
 
-OUTPUT_PATH = (
-    ROOT_DIR / "reports" / "extraction_examples.md"
+REPORTS_DIR = ROOT_DIR / "reports"
+
+EXAMPLES_PATH = (
+    REPORTS_DIR / "extraction_examples.md"
+)
+
+PROMPTS_PATH = (
+    REPORTS_DIR / "prompt_examples.md"
 )
 
 
@@ -30,21 +43,14 @@ def format_json(data):
     )
 
 
-def main():
-    documents = {
-        doc["id"]: doc
-        for doc in load_json(DATA_PATH)
-    }
-
-    report = load_json(REPORT_PATH)
-
+def build_extraction_examples(documents, report):
     lines = [
-        "# Примеры извлечения юридических данных",
+        "# Legal Information Extraction Examples",
         "",
-        "Примеры сформированы автоматически",
-        "из сохранённых результатов YandexGPT.",
+        "Actual YandexGPT responses generated",
+        "during the legal extraction experiment.",
         "",
-        "Все исходные договоры являются синтетическими.",
+        "All source documents are synthetic.",
         "",
     ]
 
@@ -55,25 +61,25 @@ def main():
         lines.extend([
             f"## {doc_id}: {document['type']}",
             "",
-            "### Исходный текст",
+            "### Source Document",
             "",
             "```text",
             document["text"],
             "```",
             "",
-            "### Полученный JSON",
+            "### Generated JSON",
             "",
             "```json",
             format_json(result["prediction"]),
             "```",
             "",
-            "### Эталонный JSON",
+            "### Reference JSON",
             "",
             "```json",
             format_json(document["ground_truth"]),
             "```",
             "",
-            "### Результаты проверки",
+            "### Evaluation Results",
             "",
             (
                 "- Strict Exact Match: "
@@ -100,7 +106,7 @@ def main():
 
         if result["mismatches"]:
             lines.extend([
-                "### Расхождения",
+                "### Mismatches",
                 "",
                 "```json",
                 format_json(result["mismatches"]),
@@ -110,17 +116,147 @@ def main():
 
         lines.extend(["---", ""])
 
-    OUTPUT_PATH.write_text(
+    EXAMPLES_PATH.write_text(
         "\n".join(lines),
         encoding="utf-8",
     )
 
-    print(
-        f"Generated examples: "
-        f"{len(report['results'])}"
+    print(f"Saved: {EXAMPLES_PATH}")
+
+
+def append_prompt_section(
+    lines,
+    title,
+    system_prompt,
+    user_prompt,
+):
+    lines.extend([
+        f"## {title}",
+        "",
+        "### System Prompt",
+        "",
+        "````text",
+        system_prompt,
+        "````",
+        "",
+        "### User Prompt",
+        "",
+        "````text",
+        user_prompt,
+        "````",
+        "",
+        "---",
+        "",
+    ])
+
+
+def build_prompt_examples(documents):
+    lines = [
+        "# Prompt Engineering Examples",
+        "",
+        "Prompts are generated using the original",
+        "prompt builder employed by the pipeline.",
+        "",
+        "The Russian prompt text is preserved",
+        "without translation to maintain reproducibility.",
+        "",
+        "The NER input below is an illustrative",
+        "synthetic sentence, while the legal input",
+        "comes from the evaluated legal dataset.",
+        "",
+    ]
+
+    ner_text = (
+        "Иван Петров работает в Сбере в Москве."
     )
 
-    print(f"Saved: {OUTPUT_PATH}")
+    legal_text = documents["legal_001"]["text"]
+
+    system_prompt, user_prompt = build_ner_prompts(
+        ner_text,
+        few_shot=False,
+    )
+
+    append_prompt_section(
+        lines,
+        "NER: Zero-shot",
+        system_prompt,
+        user_prompt,
+    )
+
+    system_prompt, user_prompt = build_ner_prompts(
+        ner_text,
+        few_shot=True,
+    )
+
+    append_prompt_section(
+        lines,
+        "NER: Few-shot",
+        system_prompt,
+        user_prompt,
+    )
+
+    lines.extend([
+        "## NER: Structured Output",
+        "",
+        "The structured configuration uses the",
+        "few-shot prompts with the following",
+        "JSON Schema response format.",
+        "",
+        "```json",
+        format_json({
+            "type": "json_schema",
+            "json_schema": NER_JSON_SCHEMA,
+        }),
+        "```",
+        "",
+        "---",
+        "",
+    ])
+
+    system_prompt, user_prompt = build_legal_prompts(
+        legal_text,
+        few_shot=True,
+    )
+
+    append_prompt_section(
+        lines,
+        "Legal Information Extraction: Few-shot",
+        system_prompt,
+        user_prompt,
+    )
+
+    PROMPTS_PATH.write_text(
+        "\n".join(lines),
+        encoding="utf-8",
+    )
+
+    print(f"Saved: {PROMPTS_PATH}")
+
+
+def main():
+    REPORTS_DIR.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    documents = {
+        doc["id"]: doc
+        for doc in load_json(DATA_PATH)
+    }
+
+    report = load_json(REPORT_PATH)
+
+    build_extraction_examples(
+        documents,
+        report,
+    )
+
+    build_prompt_examples(documents)
+
+    print(
+        "Documentation generation completed."
+    )
 
 
 if __name__ == "__main__":
