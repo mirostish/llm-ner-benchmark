@@ -6,6 +6,8 @@ from statistics import mean
 from tqdm import tqdm
 
 from src.config import Config
+from src.clients.yandex_client import YandexGPTClient
+from src.clients.ollama_client import OllamaClient
 from src.extractor import NERExtractor
 from src.evaluator import NEREvaluator
 
@@ -16,15 +18,27 @@ DATA_DIR = ROOT_DIR / "data" / "processed"
 REPORT_DIR = ROOT_DIR / "reports"
 
 
-def run_benchmark(documents, strategy, split):
-    extractor = NERExtractor()
+def create_client(backend):
+    if backend == "yandex":
+        return YandexGPTClient(), Config.YANDEX_MODEL
+
+    if backend == "ollama":
+        return OllamaClient(), Config.OLLAMA_MODEL
+
+    raise ValueError(f"Unknown backend: {backend}")
+
+
+def run_benchmark(documents, strategy, split, backend):
+    client, model_name = create_client(backend)
+
+    extractor = NERExtractor(client=client)
     evaluator = NEREvaluator()
 
     results = []
 
     for document in tqdm(
         documents,
-        desc=f"YandexGPT {strategy}",
+        desc=f"{backend} {strategy}",
     ):
         result = extractor.extract(
             text=document["text"],
@@ -48,7 +62,8 @@ def run_benchmark(documents, strategy, split):
     metrics = evaluator.compute()
 
     metrics.update({
-        "model": Config.YANDEX_MODEL,
+        "backend": backend,
+        "model": model_name,
         "strategy": strategy,
         "split": split,
         "documents": len(results),
@@ -82,7 +97,9 @@ def run_benchmark(documents, strategy, split):
 
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
-    name = f"yandex_{strategy}_{split}_{len(results)}"
+    name = (
+        f"{backend}_{strategy}_{split}_{len(results)}"
+    )
 
     metrics_path = REPORT_DIR / f"{name}_metrics.json"
     results_path = DATA_DIR / f"{name}_predictions.json"
@@ -114,6 +131,12 @@ def main():
     parser = argparse.ArgumentParser()
 
     parser.add_argument(
+        "--backend",
+        choices=["yandex", "ollama"],
+        default="yandex",
+    )
+
+    parser.add_argument(
         "--split",
         choices=["dev", "test"],
         default="dev",
@@ -128,7 +151,7 @@ def main():
             "both",
             "all",
         ],
-        default="both",
+        default="structured",
     )
 
     parser.add_argument(
@@ -157,7 +180,11 @@ def main():
         strategies = ["zero-shot", "few-shot"]
 
     elif args.strategy == "all":
-        strategies = ["zero-shot", "few-shot", "structured"]
+        strategies = [
+            "zero-shot",
+            "few-shot",
+            "structured",
+        ]
 
     else:
         strategies = [args.strategy]
@@ -167,6 +194,7 @@ def main():
             documents,
             strategy,
             args.split,
+            args.backend,
         )
 
 

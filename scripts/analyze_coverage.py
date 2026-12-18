@@ -33,7 +33,10 @@ def analyze_predictions(records):
             filtered += 1
 
         if (
-            record["schema_valid"]
+            record.get(
+                "processed",
+                record.get("schema_valid", False),
+            )
             and finish_reason == "stop"
         ):
             successful += 1
@@ -66,7 +69,7 @@ def main():
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
     for path in sorted(
-        DATA_DIR.glob("yandex_*_predictions.json")
+        DATA_DIR.glob("*_predictions.json")
     ):
         with path.open(encoding="utf-8") as file:
             records = json.load(file)
