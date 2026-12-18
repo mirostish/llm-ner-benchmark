@@ -1,0 +1,11 @@
+name,backend,model,strategy,split,documents,precision,recall,f1,macro_f1,conditional_f1,coverage,content_filter_rate,raw_json_validity,json_validity,schema_validity,document_exact_match,mean_latency,total_tokens
+Natasha,natasha,natasha-news-ner,classic,dev,20,0.968182,0.968182,0.968182,0.964833,0.968182,1.0,0.0,,,,0.65,0.01942,
+YandexGPT Zero-shot,yandex,yandexgpt-5.1,zero-shot,dev,20,0.746154,0.440909,0.554286,0.562862,0.726592,0.75,0.25,0.0,0.75,0.75,0.2,0.6412,10444.0
+YandexGPT Few-shot,yandex,yandexgpt-5.1,few-shot,dev,20,0.874016,0.504545,0.639769,0.634001,0.840909,0.75,0.25,0.0,0.75,0.75,0.15,0.6711,13198.0
+YandexGPT Structured,yandex,yandexgpt-5.1,structured,dev,20,0.857143,0.518182,0.645892,0.644535,0.844444,0.75,0.25,0.75,0.75,0.75,0.1,0.7289,12876.0
+Qwen3-8B Structured,ollama,qwen3:8b,structured,dev,20,0.471545,0.527273,0.497854,0.489699,0.50655,0.95,0.0,0.95,0.95,0.95,0.0,9.7809,26567.0
+Natasha,natasha,natasha-news-ner,classic,test,100,0.952206,0.955015,0.953608,0.951823,0.953608,1.0,0.0,,,,0.54,0.014188,
+YandexGPT Zero-shot,yandex,yandexgpt-5.1,zero-shot,test,100,0.705539,0.356932,0.474045,0.474457,0.654939,0.67,0.33,0.0,0.67,0.67,0.06,0.6698,50209.0
+YandexGPT Few-shot,yandex,yandexgpt-5.1,few-shot,test,100,0.820741,0.408555,0.545544,0.545694,0.763611,0.66,0.34,0.0,0.66,0.66,0.06,0.696,61712.0
+YandexGPT Structured,yandex,yandexgpt-5.1,structured,test,100,0.734121,0.366519,0.488933,0.489371,0.684102,0.66,0.34,0.66,0.66,0.66,0.06,0.7179,59736.0
+Qwen3-8B Structured,ollama,qwen3:8b,structured,test,100,0.487267,0.423304,0.453039,0.454856,0.453039,1.0,0.0,1.0,1.0,1.0,0.0,7.0894,126176.0
