@@ -1,0 +1,57 @@
+{
+  "micro": {
+    "precision": 0.820741,
+    "recall": 0.408555,
+    "f1": 0.545544,
+    "tp": 554,
+    "fp": 121,
+    "fn": 802,
+    "support": 1356
+  },
+  "macro": {
+    "precision": 0.826448,
+    "recall": 0.410169,
+    "f1": 0.545694
+  },
+  "per_class": {
+    "PER": {
+      "precision": 0.808511,
+      "recall": 0.437788,
+      "f1": 0.568012,
+      "tp": 190,
+      "fp": 45,
+      "fn": 244,
+      "support": 434
+    },
+    "ORG": {
+      "precision": 0.745833,
+      "recall": 0.418224,
+      "f1": 0.535928,
+      "tp": 179,
+      "fp": 61,
+      "fn": 249,
+      "support": 428
+    },
+    "LOC": {
+      "precision": 0.925,
+      "recall": 0.374494,
+      "f1": 0.533141,
+      "tp": 185,
+      "fp": 15,
+      "fn": 309,
+      "support": 494
+    }
+  },
+  "backend": "yandex",
+  "model": "yandexgpt-5.1",
+  "strategy": "few-shot",
+  "split": "test",
+  "documents": 100,
+  "raw_json_validity": 0,
+  "json_validity": 0.66,
+  "schema_validity": 0.66,
+  "document_exact_match": 0.06,
+  "rejected_entities": 32,
+  "mean_latency": 0.696,
+  "total_tokens": 61712
+}

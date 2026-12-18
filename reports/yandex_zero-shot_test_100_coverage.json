@@ -1,0 +1,101 @@
+{
+  "documents": 100,
+  "successful_documents": 67,
+  "filtered_documents": 33,
+  "document_coverage": 0.67,
+  "content_filter_rate": 0.33,
+  "finish_reasons": {
+    "stop": 67,
+    "content_filter": 33
+  },
+  "end_to_end": {
+    "micro": {
+      "precision": 0.705539,
+      "recall": 0.356932,
+      "f1": 0.474045,
+      "tp": 484,
+      "fp": 202,
+      "fn": 872,
+      "support": 1356
+    },
+    "macro": {
+      "precision": 0.707808,
+      "recall": 0.360316,
+      "f1": 0.474457
+    },
+    "per_class": {
+      "PER": {
+        "precision": 0.755187,
+        "recall": 0.419355,
+        "f1": 0.539259,
+        "tp": 182,
+        "fp": 59,
+        "fn": 252,
+        "support": 434
+      },
+      "ORG": {
+        "precision": 0.641434,
+        "recall": 0.376168,
+        "f1": 0.474227,
+        "tp": 161,
+        "fp": 90,
+        "fn": 267,
+        "support": 428
+      },
+      "LOC": {
+        "precision": 0.726804,
+        "recall": 0.285425,
+        "f1": 0.409884,
+        "tp": 141,
+        "fp": 53,
+        "fn": 353,
+        "support": 494
+      }
+    }
+  },
+  "conditional": {
+    "micro": {
+      "precision": 0.705539,
+      "recall": 0.611111,
+      "f1": 0.654939,
+      "tp": 484,
+      "fp": 202,
+      "fn": 308,
+      "support": 792
+    },
+    "macro": {
+      "precision": 0.707808,
+      "recall": 0.611096,
+      "f1": 0.655767
+    },
+    "per_class": {
+      "PER": {
+        "precision": 0.755187,
+        "recall": 0.661818,
+        "f1": 0.705426,
+        "tp": 182,
+        "fp": 59,
+        "fn": 93,
+        "support": 275
+      },
+      "ORG": {
+        "precision": 0.641434,
+        "recall": 0.568905,
+        "f1": 0.602996,
+        "tp": 161,
+        "fp": 90,
+        "fn": 122,
+        "support": 283
+      },
+      "LOC": {
+        "precision": 0.726804,
+        "recall": 0.602564,
+        "f1": 0.658879,
+        "tp": 141,
+        "fp": 53,
+        "fn": 93,
+        "support": 234
+      }
+    }
+  }
+}

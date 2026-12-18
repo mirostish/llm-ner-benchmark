@@ -1,0 +1,101 @@
+{
+  "documents": 20,
+  "successful_documents": 19,
+  "filtered_documents": 0,
+  "document_coverage": 0.95,
+  "content_filter_rate": 0.0,
+  "finish_reasons": {
+    "stop": 19,
+    "length": 1
+  },
+  "end_to_end": {
+    "micro": {
+      "precision": 0.471545,
+      "recall": 0.527273,
+      "f1": 0.497854,
+      "tp": 116,
+      "fp": 130,
+      "fn": 104,
+      "support": 220
+    },
+    "macro": {
+      "precision": 0.472424,
+      "recall": 0.514229,
+      "f1": 0.489699
+    },
+    "per_class": {
+      "PER": {
+        "precision": 0.419355,
+        "recall": 0.448276,
+        "f1": 0.433333,
+        "tp": 26,
+        "fp": 36,
+        "fn": 32,
+        "support": 58
+      },
+      "ORG": {
+        "precision": 0.53125,
+        "recall": 0.485714,
+        "f1": 0.507463,
+        "tp": 34,
+        "fp": 30,
+        "fn": 36,
+        "support": 70
+      },
+      "LOC": {
+        "precision": 0.466667,
+        "recall": 0.608696,
+        "f1": 0.528302,
+        "tp": 56,
+        "fp": 64,
+        "fn": 36,
+        "support": 92
+      }
+    }
+  },
+  "conditional": {
+    "micro": {
+      "precision": 0.471545,
+      "recall": 0.54717,
+      "f1": 0.50655,
+      "tp": 116,
+      "fp": 130,
+      "fn": 96,
+      "support": 212
+    },
+    "macro": {
+      "precision": 0.472424,
+      "recall": 0.534249,
+      "f1": 0.499539
+    },
+    "per_class": {
+      "PER": {
+        "precision": 0.419355,
+        "recall": 0.464286,
+        "f1": 0.440678,
+        "tp": 26,
+        "fp": 36,
+        "fn": 30,
+        "support": 56
+      },
+      "ORG": {
+        "precision": 0.53125,
+        "recall": 0.523077,
+        "f1": 0.527132,
+        "tp": 34,
+        "fp": 30,
+        "fn": 31,
+        "support": 65
+      },
+      "LOC": {
+        "precision": 0.466667,
+        "recall": 0.615385,
+        "f1": 0.530806,
+        "tp": 56,
+        "fp": 64,
+        "fn": 35,
+        "support": 91
+      }
+    }
+  }
+}

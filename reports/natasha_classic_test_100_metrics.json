@@ -1,0 +1,57 @@
+{
+  "micro": {
+    "precision": 0.952206,
+    "recall": 0.955015,
+    "f1": 0.953608,
+    "tp": 1295,
+    "fp": 65,
+    "fn": 61,
+    "support": 1356
+  },
+  "macro": {
+    "precision": 0.950498,
+    "recall": 0.953339,
+    "f1": 0.951823
+  },
+  "per_class": {
+    "PER": {
+      "precision": 0.950562,
+      "recall": 0.974654,
+      "f1": 0.962457,
+      "tp": 423,
+      "fp": 22,
+      "fn": 11,
+      "support": 434
+    },
+    "ORG": {
+      "precision": 0.921053,
+      "recall": 0.899533,
+      "f1": 0.910165,
+      "tp": 385,
+      "fp": 33,
+      "fn": 43,
+      "support": 428
+    },
+    "LOC": {
+      "precision": 0.979879,
+      "recall": 0.98583,
+      "f1": 0.982846,
+      "tp": 487,
+      "fp": 10,
+      "fn": 7,
+      "support": 494
+    }
+  },
+  "backend": "natasha",
+  "model": "natasha-news-ner",
+  "strategy": "classic",
+  "split": "test",
+  "documents": 100,
+  "document_exact_match": 0.54,
+  "document_coverage": 1.0,
+  "raw_json_validity": null,
+  "json_validity": null,
+  "schema_validity": null,
+  "total_tokens": null,
+  "mean_latency": 0.014188
+}

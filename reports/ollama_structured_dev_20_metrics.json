@@ -1,0 +1,57 @@
+{
+  "micro": {
+    "precision": 0.471545,
+    "recall": 0.527273,
+    "f1": 0.497854,
+    "tp": 116,
+    "fp": 130,
+    "fn": 104,
+    "support": 220
+  },
+  "macro": {
+    "precision": 0.472424,
+    "recall": 0.514229,
+    "f1": 0.489699
+  },
+  "per_class": {
+    "PER": {
+      "precision": 0.419355,
+      "recall": 0.448276,
+      "f1": 0.433333,
+      "tp": 26,
+      "fp": 36,
+      "fn": 32,
+      "support": 58
+    },
+    "ORG": {
+      "precision": 0.53125,
+      "recall": 0.485714,
+      "f1": 0.507463,
+      "tp": 34,
+      "fp": 30,
+      "fn": 36,
+      "support": 70
+    },
+    "LOC": {
+      "precision": 0.466667,
+      "recall": 0.608696,
+      "f1": 0.528302,
+      "tp": 56,
+      "fp": 64,
+      "fn": 36,
+      "support": 92
+    }
+  },
+  "backend": "ollama",
+  "model": "qwen3:8b",
+  "strategy": "structured",
+  "split": "dev",
+  "documents": 20,
+  "raw_json_validity": 0.95,
+  "json_validity": 0.95,
+  "schema_validity": 0.95,
+  "document_exact_match": 0,
+  "rejected_entities": 67,
+  "mean_latency": 9.7809,
+  "total_tokens": 26567
+}
